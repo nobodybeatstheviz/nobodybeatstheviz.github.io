@@ -2,9 +2,10 @@
 
 Source:        bits/pieces.json (hand-kept: one row per piece)
 Analysis:      this script
-Presentation:  two spans in index.html, between stable markers:
+Presentation:  three spans in index.html, between stable markers:
 
     <!-- LINEUP:START --> ... <!-- LINEUP:END -->   the batting order, 1 through 9
+    <!-- EXTRA:START -->  ... <!-- EXTRA:END -->    extra innings: pieces past the nine
     <!-- AWAY:START -->   ... <!-- AWAY:END -->     the away games (Superstore)
 
                and, on each lineup page (bits/<slug>/index.html), everything
@@ -50,6 +51,7 @@ PAGE = HERE / "index.html"
 
 SPANS = {
     "lineup": ("<!-- LINEUP:START -->", "<!-- LINEUP:END -->"),
+    "extra": ("<!-- EXTRA:START -->", "<!-- EXTRA:END -->"),
     "away": ("<!-- AWAY:START -->", "<!-- AWAY:END -->"),
 }
 INDENT = "      "
@@ -94,7 +96,7 @@ def card(p: dict) -> str:
     url = p.get("url", "")
     status = p.get("status", "wip")
     classes = ["bit-card"]
-    if kind == "lineup":
+    if kind in ("lineup", "extra"):
         classes.append("baseball")
     if not url:
         classes.append("wip")
@@ -148,7 +150,8 @@ def splice(text: str, start: str, end: str, block: str, where: Path = PAGE) -> s
 # published. One copy here; stamped between RETROSHEET markers on the homepage,
 # the game notes, and every lineup page.
 
-RETROSHEET_PAGES = ["index.html", "bits/wax-baseball/index.html"]  # + every lineup page
+RETROSHEET_PAGES = ["index.html", "bits/wax-baseball/index.html",  # + every lineup page
+                    "bits/extra-innings/index.html"]                # [2:] pages off the card grid
 
 
 def credit_block(indent: str) -> str:
@@ -306,6 +309,11 @@ def main() -> None:
     new = splice(new, "<!-- ROSTER:START -->", "<!-- ROSTER:END -->", render_roster(gn, pieces, INDENT), notes)
     new = splice(new, "<!-- ERRORS:START -->", "<!-- ERRORS:END -->", render_errors(gn, pieces, INDENT), notes)
     stale |= write_or_check(notes, old, new, args.check, "game notes (roster, errors, credit)")
+
+    for rel in RETROSHEET_PAGES[2:]:
+        path = HERE / rel
+        old = path.read_text(encoding="utf-8")
+        stale |= write_or_check(path, old, stamp_credit(old, path), args.check, "credit")
 
     lineup = sorted((p for p in pieces if p["kind"] == "lineup"), key=lambda p: p["n"])
     if [p["n"] for p in lineup] != list(range(1, len(lineup) + 1)):

@@ -609,6 +609,15 @@ footer h3 .hash {
   line-height: 1.55;
 }
 
+/* The diligence line: what the AI did on this piece, which model, how Wax checked it.
+   Written per piece in the footer, never a template line. */
+.diligence {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 /* ---------------- Tables (six-agents, the game notes) ---------------- */
 .matrix { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
 .matrix th, .matrix td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--cream); }

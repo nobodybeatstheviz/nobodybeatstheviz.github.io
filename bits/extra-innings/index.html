@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEEPING SCORE · Extra innings — The Entire View · Nobody Beats the Viz</title>
+  <meta name="description" content="The seven Keeping Score questions in Tableau Desktop with Studio, built by chat and from one recipe. Every number right both times. The misses were the layout, the lineage, and an error message." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nobodybeatstheviz.com/bits/extra-innings/" />
+  <meta property="og:title" content="KEEPING SCORE · Extra innings — The Entire View" />
+  <meta property="og:description" content="Tableau Agent got every number right, twice. What it missed was the sheet and the proper layout to render correctly." />
+  <meta property="og:image" content="https://nobodybeatstheviz.com/assets/keeping-score-extra-innings-cloud.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KEEPING SCORE · Extra innings — The Entire View" />
+  <meta name="twitter:description" content="Tableau Agent got every number right, twice. What it missed was the sheet and the proper layout to render correctly." />
+  <meta name="twitter:image" content="https://nobodybeatstheviz.com/assets/keeping-score-extra-innings-cloud.png" />
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../../assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;700&family=Inter:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <!-- Cloudflare Web Analytics (privacy-first, no cookies). -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0766fadf140d4e1f95096f0bf3a6f10d"}'></script>
+</head>
+<body>
+
+  <div class="bit-page">
+
+    <!-- Block 1 — Marquee -->
+    <header class="bit-marquee baseball">
+      <span class="status-tag on-wax">Extra innings</span>
+      <h1>THE ENTIRE VIEW</h1>
+      <p class="hook">14-14. A miss was somewhere the agent couldn't look.</p>
+      <p>The lineup went nine. Then I took the seven questions into Tableau Studio: Desktop with an agent built in, on a Tableau Cloud trial. Same answer key.</p>
+      <p>Tableau Agent got every number right, twice. What it missed was the sheet and the proper layout to render correctly.</p>
+      <div class="stack">
+        <span>Tableau Desktop</span>
+        <span>Tableau Studio</span>
+        <span>Tableau Agent</span>
+        <span>Data Apps</span>
+        <span>Tableau Cloud</span>
+        <span>Claude Code</span>
+        <span>TADX</span>
+      </div>
+    </header>
+
+    <!-- Block 1.5 — The picture -->
+    <section class="bit-demo">
+      <figure class="bit-figure">
+        <div class="pair">
+          <a href="../../assets/keeping-score-extra-innings-studio.png"><img src="../../assets/keeping-score-extra-innings-studio.png" alt="The dashboard in Tableau Studio, as the agent last rendered it: seven numbers right, and a Yankees sheet whose title wraps one word per line above a record that reads 9.." /></a>
+          <a href="../../assets/keeping-score-extra-innings-cloud.png"><img src="../../assets/keeping-score-extra-innings-cloud.png" alt="The same dashboard on Tableau Cloud after one hand fix: 178 games, 22 stadiums, 400 home runs, 1,706 runs, 44 Hall of Famers, and the Yankees at 90-53 (.629)" /></a>
+        </div>
+        <figcaption>Left: the agent's last render in Studio. Every number right, and a Yankees sheet that reads <em>9..</em> under a title stacked one word per line. Right: the same dashboard on Tableau Cloud, after I changed how the sheets fit: Standard to Entire View. 2026-12-09.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Block 2 — What happened, three innings -->
+    <section class="bit-section">
+      <h2><span class="hash">#</span>The tenth: by chat, then from one file</h2>
+
+      <p>First by chat: one question per prompt, then a pass for house style. Then from one file: the fields, calcs, sheets, layout, stop rules, and every number it had to hit, attached to a fresh chat with a one-line prompt. Both went 7/7.</p>
+
+      <table class="matrix">
+        <thead><tr><th></th><th>By chat</th><th>One file</th></tr></thead>
+        <tbody>
+          <tr><td>Numbers matching the key</td><td>7/7</td><td>7/7</td></tr>
+          <tr><td>Asks</td><td>22</td><td>6</td></tr>
+          <tr><td>Tool calls</td><td>392</td><td>190</td></tr>
+          <tr><td>Cost, as Studio reports it</td><td>$7.36</td><td>$5.11</td></tr>
+          <tr><td>Hit the 10-file cap</td><td>yes</td><td>no</td></tr>
+        </tbody>
+      </table>
+
+      <p>The file won on the numbers. It read every one from the data before it rendered anything, and when my spec was wrong, it stopped and said so.</p>
+
+      <p>Neither won on the layout. Both ended with sheets on the dashboard that didn't render right, and the agent couldn't see why. The fixes were formatting, made by hand: how a sheet fits on the dashboard, how big a number reads. The last one was a single setting on the Yankees and Hall of Fame sheets: Fit, from Standard to Entire View. The agent read every number. It never saw the entire view.</p>
+    </section>
+
+    <section class="bit-section">
+      <h2><span class="hash">#</span>The eleventh: the app the lineage can't see</h2>
+
+      <p>Studio also built a Data App, <em>Keeping Score - Explorer</em>: three filters, three numbers, all checked against BigQuery. Then I gave Studio <a href="https://tadx.net">TADX</a>, Andrew Hill's open-source CLI for the Tableau lifecycle, read-only, and asked what you ask before you change a data source: what depends on <em>Keeping Score - Model</em>?</p>
+
+      <p>Two workbooks. Right, by the catalog. And missing the Explorer, which runs on the same model. Change the model, and impact analysis won't warn you about the app. My guess at why: the catalog follows what sheets use, and a Data App queries from code. That part is inferred, not measured.</p>
+    </section>
+
+    <section class="bit-section">
+      <h2><span class="hash">#</span>The twelfth: the same app, no Desktop</h2>
+
+      <p>Last, the same app from Claude Code, following Tableau's Claude Code plugin. No Desktop, no Studio. The plugin's wiring couldn't reach the model, so the app joined four single sources itself. Then the companion filter failed with <code>internal-error</code>. Underneath was a missing field: a key the model adds that the single source doesn't have. Fixed and checked. Never published: the trial stopped taking publishes first.</p>
+
+      <p>Studio had Desktop and the model to lean on. This route had neither, and every fault showed up on Cloud, one render at a time.</p>
+    </section>
+
+    <!-- Block 4 — Try this -->
+    <section class="bit-section">
+      <h2><span class="hash">#</span>Try this</h2>
+
+      <ol>
+        <li><strong>Write a recipe.</strong> One file: the fields, checked against the published source, the calcs, the sheets, the layout, and the numbers it has to hit. Attach it to a fresh chat with a one-line prompt.</li>
+        <li><strong>Give it stop rules.</strong> A field isn't there: stop and list what is. A number doesn't match: stop and say so before styling anything. Mine fired once, on my mistake.</li>
+        <li><strong>Read before you render.</strong> Studio caps a chat at 10 files, and every render counts as one. Check the numbers from the data. Render once, at the end.</li>
+        <li><strong>Put the layout in the recipe too.</strong> Which sheets go on the dashboard, where, and how each one fits. Mine didn't, and that's where every hand fix landed. If a sheet clips or wraps, check its fit: Standard to Entire View.</li>
+        <li><strong>Don't trust <code>internal-error</code>.</strong> In a Data App it meant a rate limit once and a missing field once. Send the same query straight to the data service and read the message underneath.</li>
+        <li><strong>List your Data Apps before you change a source.</strong> The lineage won't.</li>
+      </ol>
+
+      <p class="demo-caption">As of December 2026: Tableau Desktop 2026.3.2 with Studio, Tableau Agent on Claude Sonnet 5.5, a Tableau Cloud trial site.</p>
+    </section>
+
+    <!-- Block 5 — What it taught me -->
+    <section class="bit-section">
+      <h2><span class="hash">#</span>What it taught me</h2>
+
+      <ol>
+        <li><strong>The number was never the problem.</strong> 14-14 across two builds. Every miss was layout, lineage, or an error message. The numbers held because <a href="../the-contract/">the contract</a> did.</li>
+        <li><strong>A recipe beats a conversation on the numbers.</strong> About a quarter of the asks, half the tool calls, no file cap.</li>
+        <li><strong>The agent checks what it can read.</strong> It read back every number and never saw the render. What I fixed by hand was formatting, the kind every dashboard needs, built the old way or by an agent. Next time the KPI layout goes in the recipe: which sheets, where, how they fit.</li>
+        <li><strong>Lineage is a claim, so I checked it.</strong> TADX reported the catalog faithfully. The catalog didn't have the app.</li>
+      </ol>
+    </section>
+
+    <!-- Block 6 — Footer / nav -->
+    <footer class="bit-footer">
+      <p>&larr; <a href="../wax-baseball/">the game notes</a> &middot; <a href="../../#the-lineup">the lineup</a></p>
+      <p class="diligence">How this was made: Tableau Agent in Studio (Claude Sonnet 5.5) built both dashboards and the first app. Claude, in Claude Code, wrote the recipe and built the second app. I ran every Studio chat, scored every answer against the key, and fixed the formatting by hand. Claude (Opus 5.5) drafted this page from the build's receipts; every number on it traces to the scorecard, Studio's own ask ledger, or the trial plan. I rewrote the hook, renamed the parts to what Tableau calls them, and cut it down. It's mine.</p>
+      <!-- RETROSHEET:START -->
+      <p class="data-credit">Baseball data from Retrosheet, an all-volunteer outfit that has been keeping score on the game&rsquo;s history since 1989.<br />
+      The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;<a href="https://www.retrosheet.org">www.retrosheet.org</a>&quot;.</p>
+      <!-- RETROSHEET:END -->
+    </footer>
+
+  </div>
+
+</body>
+</html>

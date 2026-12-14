@@ -1,5 +1,5 @@
 {
-  "_readme": "Source for the homepage card spans (build_bits.py) and, later, the technology index. One row per piece. kind: lineup | away | notes. status: wip | on-wax ('on wax' is earned-only — set it when the piece is done). url blank = a slot, rendered as a non-link card. Lineup rows are the batting order: n is the slot (1–9) and the generator derives the label from it (Leading off, Batting 2nd …) — reordering the lineup is changing n, and the slug names the piece, never the slot, so a reorder moves no URL. Seeded from the run's lineup (wax-system: nbtv-brand/shares/keeping-score-content-map.md § 8); edit here as each piece is ruled, then rerun the generator. [[word]] in a title renders as the gold span.",
+  "_readme": "Source for the homepage card spans (build_bits.py) and, later, the technology index. One row per piece. kind: lineup | away | extra | notes (extra = extra innings, pieces past the nine, carded under the lineup; label typed, n orders them). status: wip | on-wax ('on wax' is earned-only — set it when the piece is done). url blank = a slot, rendered as a non-link card. Lineup rows are the batting order: n is the slot (1–9) and the generator derives the label from it (Leading off, Batting 2nd …) — reordering the lineup is changing n, and the slug names the piece, never the slot, so a reorder moves no URL. Seeded from the run's lineup (wax-system: nbtv-brand/shares/keeping-score-content-map.md § 8); edit here as each piece is ruled, then rerun the generator. [[word]] in a title renders as the gold span.",
   "pieces": [
     {
       "kind": "notes",
@@ -208,6 +208,25 @@
       "status": "on-wax",
       "url": "bits/superstore-007/",
       "date": "2026-04"
+    },
+    {
+      "kind": "extra",
+      "n": 1,
+      "slug": "extra-innings",
+      "label": "Extra innings",
+      "question": "14-14. A miss was somewhere the agent couldn't look.",
+      "title": "The Entire View",
+      "tools": [
+        "Tableau Studio",
+        "Tableau Agent",
+        "Data Apps",
+        "Tableau Cloud",
+        "Claude Code",
+        "TADX"
+      ],
+      "status": "on-wax",
+      "url": "bits/extra-innings/",
+      "date": "2026-12"
     }
   ]
 }
