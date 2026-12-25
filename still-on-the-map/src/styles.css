@@ -1,0 +1,109 @@
+/* NBTV tokens: tokens/chart.json (light). Status hues checked with the dataviz validator, all pairs. */
+:root {
+  --surface: #FAFAF7;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --grid: #E4E1D8;
+  --card: #EFEDE5;
+  --same: #3F7FC0;
+  --renamed: #C08400;
+  --gone: #DB1D1D;
+  --added: #6A2FA8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 14px/1.4 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+#app { width: 1200px; height: 800px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-direction: column; }
+
+h1 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+h2 { margin: 24px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+.controls { display: flex; align-items: center; gap: 16px; margin: 14px 0 4px; }
+.toggle { display: flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.toggle button {
+  border: 0; padding: 7px 22px; cursor: pointer; background: transparent; color: var(--ink);
+  font: 700 15px/1.2 'Cascadia Code', 'Cascadia Mono', Consolas, monospace;
+}
+.toggle button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.toggle button:focus-visible { outline: 3px solid var(--same); outline-offset: -4px; }
+.caption { font-size: 15px; }
+
+main { display: flex; flex: 1; gap: 16px; min-height: 0; }
+.stage { position: relative; width: 860px; height: 575px; flex: none; }
+.map { display: block; overflow: visible; touch-action: manipulation; cursor: pointer; }
+.map:focus { outline: none; }
+.map:focus-visible { outline: 2px solid var(--same); }
+.neighbors { fill: #F4F2EC; }
+.state { fill: #E9E6DC; stroke: var(--surface); stroke-width: 1; }
+
+.dot { stroke: var(--surface); stroke-width: 1.25; transition: transform .5s, opacity .3s, fill-opacity .3s, r .3s; }
+.dot.same { fill: var(--same); }
+.dot.renamed { fill: var(--renamed); }
+.dot.gone { fill: var(--gone); }
+.dot.added { fill: var(--added); }
+.dot.sample { fill: var(--muted); }
+.dot.majors { fill: var(--surface); stroke: var(--muted); stroke-width: 1.25; }
+.dot.empty { fill-opacity: 0; stroke: var(--gone); stroke-width: 1.5; }
+.dot.absent { opacity: 0; }
+.labels text { font-size: 11px; font-weight: 600; fill: var(--ink); stroke: var(--surface); stroke-width: 3; paint-order: stroke; pointer-events: none; }
+
+/* A selected club: its teams in club color, everyone else faded back. */
+.dot.club, .dot.majors.club { fill: var(--club); stroke: var(--surface); stroke-width: 1.25; }
+.dot.club.empty { fill-opacity: 0; stroke: var(--club); stroke-width: 1.5; }
+.dot.faded:not(.absent) { opacity: .13; }
+.dot.on { opacity: 1; }
+.dot.on, .dot.majors.on { stroke: var(--ink); stroke-width: 2.5; }
+
+aside { flex: 1; min-width: 0; padding-top: 2px; }
+.total { margin-bottom: 10px; }
+.total strong { font-size: 30px; line-height: 1; }
+aside li { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+aside li svg { flex: none; }
+aside .name { flex: 1; line-height: 1.25; }
+aside .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.aside-label { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--muted); }
+
+.link { border: 0; padding: 4px 0; background: none; color: var(--gone); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.link:focus-visible { outline: 2px solid var(--same); }
+
+.club-head { display: flex; justify-content: space-between; align-items: baseline; }
+.club-head strong { font-size: 22px; line-height: 1.2; }
+.ladder { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 4px; font-size: 12px; line-height: 1.25; }
+.ladder th, .ladder td { text-align: left; vertical-align: top; padding: 0 6px 0 0; }
+.ladder thead th { padding-bottom: 5px; font: 700 14px/1.2 'Cascadia Code', 'Cascadia Mono', Consolas, monospace; color: var(--muted); }
+.ladder thead th.now { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.ladder .rung th { padding: 4px 0 2px; border-top: 1px solid #CFCABC; font-size: 12px; font-weight: 600; color: var(--muted); }
+.ladder td { padding-bottom: 5px; }
+.ladder .none { color: var(--muted); padding-left: 24px; }
+.climb strong { font-size: 17px; line-height: 1.2; }
+.team { display: flex; gap: 4px; }
+.team svg { flex: none; margin-top: -2px; }
+.team .name { overflow-wrap: anywhere; }
+.team.kept .name { font-weight: 700; }
+.story { color: var(--muted); font-size: 12px; }
+
+.tip {
+  position: absolute; max-width: 290px; padding: 9px 12px; pointer-events: none;
+  background: #fff; border: 1px solid var(--grid); border-radius: 6px; box-shadow: 0 3px 12px rgba(0, 0, 0, .14);
+  font-size: 13px; line-height: 1.35;
+}
+.season { display: flex; gap: 10px; }
+.season + .season { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--grid); }
+.yr { color: var(--muted); font-variant-numeric: tabular-nums; }
+.note { margin-top: 6px; font-weight: 600; }
+
+footer { padding-top: 8px; font-size: 13px; color: var(--muted); }
+.loading { margin-top: 12px; color: var(--muted); }
+.error { margin-top: 12px; color: #B00020; }
+
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
